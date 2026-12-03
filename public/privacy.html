@@ -27,7 +27,7 @@
   <section>
     <h2>Connection details</h2>
     <p>The relay can see when each computer connects or leaves, its IP address and how much data passes between them. It uses IP addresses to limit how often someone can start or join a session. It also counts how many sessions start each hour.</p>
-    <p>While you’re pairing, the relay links the number in your code to a session ID. The code expires after ten minutes. During a session, the relay keeps a hash of the sharing computer’s access token, its protocol version if supplied, and whether a helper has joined.</p>
+    <p>While you’re pairing, the relay links the number in your code to a session ID. The code expires after ten minutes, and the number is released for reuse as soon as your helper joins or the code expires. During a session, the relay keeps a hash of the sharing computer’s access token, its protocol version if supplied, and whether a helper has joined.</p>
     <p>Once a helper joins, the relay closes the connection after at most two hours and ten minutes. When the relay detects that either person has disconnected, or the session expires, it deletes its session record. The old session ID can no longer be used.</p>
   </section>
 

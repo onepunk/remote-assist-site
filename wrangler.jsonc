@@ -1,0 +1,10 @@
+{
+  // The website at remote-assist.dev: one static page, no script.
+  "name": "remote-assist-site",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" },
+  "routes": [
+    { "pattern": "remote-assist.dev", "custom_domain": true },
+    { "pattern": "www.remote-assist.dev", "custom_domain": true }
+  ]
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>remote-assist</title>
-<meta name="description" content="Remote tech support for Claude Code. The person being helped approves the connection and each action.">
+<meta name="description" content="Use Claude Code to help someone on their computer. They share a one-time code and review what you ask to run.">
 <link rel="icon" href="data:,">
 <style>
 :root {
@@ -54,13 +54,14 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
   </header>
 
   <section>
-    <p>Remote tech support for Claude Code. One person shares their Linux, WSL or macOS machine; a helper they chose works on it from their own Claude Code session. The person being helped approves the connection and each action.</p>
-    <p class="small">Free and open source (Apache-2.0). It is plain Python you can read: no compiled program of ours runs on your machine. Early release.</p>
+    <p>If you need a hand with your computer, remote-assist lets someone you trust help from their own Claude Code session. You give them a one-time code, approve the connection and see what they ask to run.</p>
+    <p class="small">This is an early release. The plugin is written in Python and is open source under the Apache 2.0 license.</p>
   </section>
 
   <section>
-    <h2>Install</h2>
-    <p>Linux, WSL and macOS. Both people need Claude Code 2.1.331 or later, Python 3.9 or later, and Python's <code>cryptography</code> library. Ubuntu and WSL come with both; on macOS, run <code>python3 -m pip install --user cryptography</code>. Then, in Claude Code:</p>
+    <h2>Install the plugin</h2>
+    <p>Both of you need Claude Code 2.1.331 or later on Linux, WSL or macOS, plus Python 3.9 or later with the <code>cryptography</code> library. On macOS, you can install the library with <code>python3 -m pip install --user cryptography</code>.</p>
+    <p>On each computer, run these two commands in Claude Code.</p>
 <pre class="cmd">/plugin marketplace add onepunk/remote-assist
 /plugin install remote-assist@remote-assist</pre>
   </section>
@@ -70,8 +71,8 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
       <h2>If you need help</h2>
       <ol>
         <li>Run <code>/remote-assist share</code>.</li>
-        <li>Read the code out to your helper.</li>
-        <li>Approve each request. Esc stops the session.</li>
+        <li>Read the code to the person you asked for help.</li>
+        <li>Accept the connection when you’re ready. You can decline a request or press Esc to stop sharing.</li>
       </ol>
       <figure>
 <pre class="term"><span class="d">❯</span> /remote-assist share
@@ -85,7 +86,7 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
       ls -la /etc/apt
   Esc stops the session.
   <span class="g">❯ Accept</span>    Decline</pre>
-        <figcaption>Each command or file change asks first.</figcaption>
+        <figcaption>You can review each command or file change. After three approvals, you can choose “Approve all” for ordinary commands.</figcaption>
       </figure>
       <figure>
 <pre class="term"><span class="w">● SHARING · "alex@laptop" connected · Esc stops</span>
@@ -102,23 +103,23 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
       <ol>
         <li>Run <code>/remote-assist connect</code>.</li>
         <li>Enter the code you were given.</li>
-        <li>Ask Claude as usual. It acts on their machine.</li>
+        <li>Ask Claude what you’d like it to check on the other computer.</li>
       </ol>
       <figure>
 <pre class="term"><span class="d">❯</span> /remote-assist connect
 ● Connected to sam@desktop</pre>
-        <figcaption>Connecting waits for the other person to allow it.</figcaption>
+        <figcaption>The connection opens once the other person accepts.</figcaption>
       </figure>
       <figure>
 <pre class="term"><span class="d">❯</span> [remote] show me a dir list
 <span class="r">● REMOTE · "sam@desktop"</span></pre>
-        <figcaption>Your prompts are marked while you are connected.</figcaption>
+        <figcaption>The remote prompt shows whose computer you’re working on.</figcaption>
       </figure>
       <figure>
 <pre class="term"><span class="d">❯</span> /remote-assist disconnect
 ● Disconnected from sam@desktop.
   Local tools stay off until /remote-assist unlock.</pre>
-        <figcaption>While connected, your Claude session can use only the remote tools, so nothing on the other machine can steer it into touching yours.</figcaption>
+        <figcaption>After you disconnect, run <code>/remote-assist unlock</code> when you want Claude to use local tools again.</figcaption>
       </figure>
     </div>
   </div>
@@ -126,20 +127,21 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
   <section>
     <h2>What to know before you share</h2>
     <ul>
-      <li>Only allow someone you contacted yourself.</li>
-      <li>An approved command runs as you, with your access to your files.</li>
+      <li>Only share a code with someone you contacted yourself.</li>
+      <li>Commands you approve run under your account and can change files you have access to.</li>
       <li>Commands that need root are handed to you to run yourself with <code>sudo</code>.</li>
-      <li>Anything the helper installs or schedules stays after the session ends.</li>
-      <li>Every request is logged on your machine.</li>
+      <li>Ending the session leaves installed software and scheduled tasks in place.</li>
+      <li>The plugin records each request on your computer.</li>
     </ul>
   </section>
 
   <section>
     <h2>The relay</h2>
-    <p>The code works the way <a href="https://github.com/magic-wormhole/magic-wormhole">Magic Wormhole</a> does. The two machines meet through a relay at <code>relay.remote-assist.dev</code>. It cannot read or change a session: only the number at the front of the code reaches it, the words never do, and everything it carries is encrypted between the two machines. A wrong guess closes the session. It sees connection times, data volume and IP addresses. You can <a href="https://github.com/onepunk/remote-assist#run-your-own-relay">run your own</a>.</p>
+    <p>The two computers connect through <code>relay.remote-assist.dev</code>. The relay uses the number at the start of your code to match you up. The words stay on your computers. Commands, files and output are encrypted between the two computers. A wrong guess closes the session.</p>
+    <p>You can read <a href="https://relay.remote-assist.dev/privacy">what the relay sees and keeps</a> or <a href="https://github.com/onepunk/remote-assist#run-your-own-relay">run your own relay</a>.</p>
   </section>
 
-  <footer class="small">The terminal examples use example names and an example code. This page uses no scripts, cookies or analytics.</footer>
+  <footer class="small">The names and code shown here are examples. This page uses no scripts, cookies or analytics.</footer>
 </main>
 </body>
 </html>

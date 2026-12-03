@@ -55,12 +55,12 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
 
   <section>
     <p>Remote tech support for Claude Code. One person shares their Linux, WSL or macOS machine; a helper they chose works on it from their own Claude Code session. The person being helped approves the connection and each action.</p>
-    <p class="small">Free and open source (Apache-2.0). Early release.</p>
+    <p class="small">Free and open source (Apache-2.0). It is plain Python you can read: no compiled program of ours runs on your machine. Early release.</p>
   </section>
 
   <section>
     <h2>Install</h2>
-    <p>Linux, WSL and macOS (Intel and Apple Silicon), Claude Code 2.1.331 or later. Both people install it, in Claude Code:</p>
+    <p>Linux, WSL and macOS. Both people need Claude Code 2.1.331 or later, Python 3.9 or later, and Python's <code>cryptography</code> library. Ubuntu and WSL come with both; on macOS, run <code>python3 -m pip install --user cryptography</code>. Then, in Claude Code:</p>
 <pre class="cmd">/plugin marketplace add onepunk/remote-assist
 /plugin install remote-assist@remote-assist</pre>
   </section>
@@ -70,15 +70,15 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
       <h2>If you need help</h2>
       <ol>
         <li>Run <code>/remote-assist share</code>.</li>
-        <li>Send the link and code to your helper.</li>
+        <li>Read the code out to your helper.</li>
         <li>Approve each request. Esc stops the session.</li>
       </ol>
       <figure>
 <pre class="term"><span class="d">❯</span> /remote-assist share
-● Link: https://relay.remote-assist.dev/s/kp8A2quJ4vApjgbF2nXE17
-  Code: 384 206
-  Send both to your helper.</pre>
-        <figcaption>The link works once, for 10 minutes.</figcaption>
+● Code: 7-crossover-clockwork-pineapple
+  Read it to your helper. Approve each request
+  in the dialogs here. Esc stops sharing.</pre>
+        <figcaption>The code works once, for 10 minutes.</figcaption>
       </figure>
       <figure>
 <pre class="term">  [remote-assist] alex@laptop wants to run:
@@ -101,7 +101,7 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
       <h2>If you are helping</h2>
       <ol>
         <li>Run <code>/remote-assist connect</code>.</li>
-        <li>Enter the link and code you were sent.</li>
+        <li>Enter the code you were given.</li>
         <li>Ask Claude as usual. It acts on their machine.</li>
       </ol>
       <figure>
@@ -136,10 +136,10 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
 
   <section>
     <h2>The relay</h2>
-    <p>The two machines meet through a relay at <code>relay.remote-assist.dev</code>. It cannot read or change a session: the code never reaches it, and everything it carries is encrypted between the two machines. It sees connection times, data volume and IP addresses. You can <a href="https://github.com/onepunk/remote-assist#run-your-own-relay">run your own</a>.</p>
+    <p>The code works the way <a href="https://github.com/magic-wormhole/magic-wormhole">Magic Wormhole</a> does. The two machines meet through a relay at <code>relay.remote-assist.dev</code>. It cannot read or change a session: only the number at the front of the code reaches it, the words never do, and everything it carries is encrypted between the two machines. A wrong guess closes the session. It sees connection times, data volume and IP addresses. You can <a href="https://github.com/onepunk/remote-assist#run-your-own-relay">run your own</a>.</p>
   </section>
 
-  <footer class="small">The terminal examples are drawn from real sessions, with example names. This page uses no scripts, cookies or analytics.</footer>
+  <footer class="small">The terminal examples use example names and an example code. This page uses no scripts, cookies or analytics.</footer>
 </main>
 </body>
 </html>

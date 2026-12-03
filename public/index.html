@@ -6,41 +6,7 @@
 <title>remote-assist</title>
 <meta name="description" content="Use Claude Code to help someone on their computer. They share a one-time code and review what you ask to run.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-:root {
-  --bg: #f3f4f2; --page: #ffffff; --fg: #1c211e; --muted: #5d6661; --line: #d3d8d4;
-  --accent: #1f6f5c; --code-bg: #e9ece9;
-  --term-bg: #151a18; --term-fg: #d6ddd8; --term-dim: #8b9690;
-  --term-warn: #e0b354; --term-red: #e2776b; --term-green: #7fc8a6;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #111513; --page: #191e1b; --fg: #e3e8e4; --muted: #98a39d; --line: #2c3430; --accent: #7fc8a6; --code-bg: #242b27; color-scheme: dark; }
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--sans); padding: 2rem 1rem 4rem; }
-main { max-width: 58rem; margin: 0 auto; background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 2rem clamp(1rem, 4vw, 2.5rem); display: grid; gap: 1.75rem; }
-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: .8rem; }
-h1 { font: 600 1.1rem var(--mono); margin: 0; }
-h2 { font: 600 1.05rem/1.3 var(--sans); margin: 0; }
-nav { font: .9rem var(--mono); display: flex; gap: 1.2rem; flex-wrap: wrap; }
-a { color: var(--accent); }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-p, li { margin: 0; max-width: 40rem; }
-ol, ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .25rem; }
-code { font: .9em var(--mono); background: var(--code-bg); padding: .1em .35em; border-radius: 3px; }
-pre { margin: 0; overflow-x: auto; border-radius: 6px; }
-pre.cmd { font: .85rem/1.6 var(--mono); background: var(--code-bg); padding: .7rem .9rem; }
-pre.term { font: .8rem/1.55 var(--mono); background: var(--term-bg); color: var(--term-fg); padding: .8rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.d { color: var(--term-dim); } .w { color: var(--term-warn); font-weight: 600; } .g { color: var(--term-green); }
-.r { background: var(--term-red); color: var(--term-bg); font-weight: 600; }
-section, .col { display: grid; gap: .7rem; min-width: 0; align-content: start; }
-.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem; }
-figure { margin: 0; display: grid; gap: .35rem; min-width: 0; }
-figcaption, .small { font-size: .85rem; color: var(--muted); }
-footer { border-top: 1px solid var(--line); padding-top: 1rem; }
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main>
@@ -49,7 +15,7 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
     <nav>
       <a href="https://github.com/onepunk/remote-assist">GitHub</a>
       <a href="https://github.com/onepunk/remote-assist/blob/main/docs/security.md">Security notes</a>
-      <a href="https://relay.remote-assist.dev/privacy">Relay privacy</a>
+      <a href="/privacy">Relay privacy</a>
     </nav>
   </header>
 
@@ -138,7 +104,7 @@ footer { border-top: 1px solid var(--line); padding-top: 1rem; }
   <section>
     <h2>The relay</h2>
     <p>The two computers connect through <code>relay.remote-assist.dev</code>. The relay uses the number at the start of your code to match you up. The words stay on your computers. Commands, files and output are encrypted between the two computers. A wrong guess closes the session.</p>
-    <p>You can read <a href="https://relay.remote-assist.dev/privacy">what the relay sees and keeps</a> or <a href="https://github.com/onepunk/remote-assist#run-your-own-relay">run your own relay</a>.</p>
+    <p>You can read <a href="/privacy">what the relay sees and keeps</a> or <a href="https://github.com/onepunk/remote-assist#run-your-own-relay">run your own relay</a>.</p>
   </section>
 
   <footer class="small">The names and code shown here are examples. This page uses no scripts, cookies or analytics.</footer>
